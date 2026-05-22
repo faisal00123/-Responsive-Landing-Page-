@@ -1,0 +1,247 @@
+@import "tailwindcss" layer(base);
+
+@variant dark (.dark);
+
+/* ── Enhanced Design Tokens ───────────────────────────────── */
+@theme {
+  --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Brand purples & indigos */
+  --color-indigo-50:  #eef2ff;
+  --color-indigo-100: #e0e7ff;
+  --color-indigo-200: #c7d2fe;
+  --color-indigo-300: #a5b4fc;
+  --color-indigo-400: #818cf8;
+  --color-indigo-500: #6366f1;
+  --color-indigo-600: #4f46e5;
+  --color-indigo-700: #4338ca;
+  --color-indigo-800: #3730a3;
+  --color-indigo-900: #312e81;
+
+  /* Rich accent palette */
+  --color-violet-400: #a78bfa;
+  --color-violet-500: #8b5cf6;
+  --color-violet-600: #7c3aed;
+  --color-cyan-400:   #22d3ee;
+  --color-cyan-500:   #06b6d4;
+  --color-cyan-600:   #0891b2;
+  --color-emerald-400: #34d399;
+  --color-emerald-500: #10b981;
+  --color-rose-500:    #f43f5e;
+  --color-rose-600:    #e11d48;
+  --color-amber-400:   #fbbf24;
+  --color-amber-500:   #f59e0b;
+  --color-pink-400:    #f472b6;
+  --color-pink-500:    #ec4899;
+  --color-sky-400:     #38bdf8;
+  --color-sky-500:     #0ea5e9;
+  --color-lime-400:    #a3e635;
+
+  --sidebar-width: 264px;
+  --sidebar-collapsed: 76px;
+  --header-height: 64px;
+}
+
+/* ── Reset ─────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body { font-family: var(--font-inter); }
+
+/* ── Mesh gradient background ──────────────────────────────── */
+.app-shell::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse    65%  55%  at 10% 20%, rgba(99,102,241,.22) 0%, transparent 60%),
+    radial-gradient(ellipse    55%  50%  at 90% 80%, rgba(139,92,246,.16) 0%, transparent 60%),
+    radial-gradient(ellipse    45%  45%  at 50% 90%, rgba(6,182,212,.10)  0%, transparent 55%),
+    radial-gradient(ellipse    70%  40%  at 70% 10%, rgba(168,85,247,.08) 0%, transparent 50%);
+}
+
+/* ── Dark mesh variant ────────────────────────────────────── */
+.dark .app-shell::before {
+  background:
+    radial-gradient(ellipse    60%  55%  at  8% 15%, rgba(99,102,241,.30)  0%, transparent 60%),
+    radial-gradient(ellipse    50%  50%  at 92% 85%, rgba(139,92,246,.22)  0%, transparent 60%),
+    radial-gradient(ellipse    40%  45%  at 50% 90%, rgba(6,182,212,.14)  0%, transparent 55%),
+    radial-gradient(ellipse    60%  35%  at 75%  5%, rgba(168,85,247,.12) 0%, transparent 50%);
+  filter: brightness(1.1);
+}
+
+/* ── Light page ─────────────────────────────────────────────── */
+body {
+  background-color: #f8faff;
+  color: #0f172a;
+}
+:root.dark body {
+  background-color: #030712;
+  color: #e2e8f0;
+}
+
+/* ── Floating-orb animation ─────────────────────────────────── */
+@keyframes floatOrb {
+  0%, 100% { transform: translateY(0px)   scale(1);   }
+  33%       { transform: translateY(-18px) scale(1.04); }
+  66%       { transform: translateY(8px)   scale(.96);  }
+}
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+.animate-float-orb   { animation: floatOrb   7s ease-in-out infinite; }
+.animate-fade-in-up  { animation: fade-in-up .4s ease-out both; }
+
+/* ── Glass card ─────────────────────────────────────────────── */
+.card-glass {
+  background: rgba(255,255,255,.72);
+  backdrop-filter: blur(14px) saturate(1.4);
+  border: 1px solid rgba(255,255,255,.85);
+}
+.dark .card-glass {
+  background: rgba(30,41,59,.35);
+  border-color: rgba(255,255,255,.07);
+}
+
+/* ── Card surface ────────────────────────────────────────────── */
+.bg-card {
+  background-color: rgba(255,255,255,.88);
+  border: 1px solid rgba(226,232,240,.8);
+  border-radius: 1rem;
+  transition: background-color .2s, border-color .2s, box-shadow .2s;
+}
+.bg-card:hover {
+  box-shadow: 0 12px 36px -10px rgba(99,102,241,.22);
+}
+:root.dark .bg-card {
+  background-color: rgba(30,41,59,.45);
+  border-color: rgba(255,255,255,.07);
+  box-shadow: 0 6px 28px -4px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.04);
+}
+:root.dark .bg-card:hover {
+  box-shadow: 0 16px 40px -8px rgba(99,102,241,.16), inset 0 1px 0 rgba(255,255,255,.06);
+}
+
+/* ── Button primary ─────────────────────────────────────────── */
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-indigo-600) 0%, var(--color-violet-600) 100%);
+  color: #fff;
+  font-weight: 600;
+  transition: box-shadow .2s, transform .15s, opacity .2s;
+  box-shadow: 0 4px 16px rgba(79,70,229,.5), 0 0 0 0 rgba(99,102,241,.2);
+}
+.btn-primary:hover {
+  box-shadow: 0 8px 28px rgba(79,70,229,.65), 0 0 0 4px rgba(99,102,241,.14);
+  transform: translateY(-1px);
+}
+.btn-primary:active { transform: scale(.98) translateY(0); }
+.btn-primary:disabled { opacity: .55; cursor: not-allowed; }
+
+/* ── Stat-card hover lift ───────────────────────────────────── */
+.stat-card {
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 48px -14px rgba(99,102,241,.35);
+}
+
+/* ── Gradient text utility ──────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-indigo-400), var(--color-violet-500));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.gradient-text-warm {
+  background: linear-gradient(135deg, var(--color-amber-400), var(--color-rose-500));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Glow badge ──────────────────────────────────────────────── */
+.glow-badge {
+  box-shadow: 0 0 14px rgba(99,102,241,.35);
+}
+
+/* ── App shell margin ───────────────────────────────────────── */
+.app-shell main {
+  margin-left: var(--sidebar-width);
+  transition: margin-left .3s ease;
+  position: relative;
+  z-index: 1;
+}
+.app-shell[data-collapsed="true"] main {
+  margin-left: var(--sidebar-collapsed);
+}
+@media (max-width: 1023px) {
+  .app-shell main { margin-left: 0 !important; }
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────── */
+::-webkit-scrollbar              { width: 6px; }
+::-webkit-scrollbar-track        { background: transparent; }
+::-webkit-scrollbar-thumb        { background: #cbd5e1; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover  { background: #94a3b8; }
+:root.dark ::-webkit-scrollbar-thumb        { background: #334155; }
+:root.dark ::-webkit-scrollbar-thumb:hover  { background: #475569; }
+
+/* ── Selection ──────────────────────────────────────────────── */
+::selection { background-color: var(--color-indigo-500); color: #fff; }
+
+/* ── Fade-in animation for pages ────────────────────────────── */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+main { animation: fade-in .32s ease-out both; }
+
+/* ── Slide-in for toasts ────────────────────────────────────── */
+@keyframes slide-up {
+  from { opacity:0; transform: translateY(16px) scale(.97); }
+  to   { opacity:1; transform: translateY(0)   scale(1);   }
+}
+.animate-slide-up { animation: slide-up .25s ease-out both; }
+
+/* ── Nav shimmer ─────────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Pulse slow (for login bg blobs) ────────────────────────── */
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: .55; }
+}
+.animate-pulse-slow { animation: pulse-slow 6s ease-in-out infinite; }
+/* animation-delay utilities for background blobs */
+.animation-delay-800  { animation-delay: 800ms; }
+.animation-delay-1200 { animation-delay: 1200ms; }
+
+/* ── Shimmer skeleton ───────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(90deg,
+    rgba(226,232,240,.6) 25%,
+    rgba(226,232,240,.9) 50%,
+    rgba(226,232,240,.6) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+.dark .skeleton {
+  background: linear-gradient(90deg,
+    rgba(255,255,255,.05) 25%,
+    rgba(255,255,255,.12) 50%,
+    rgba(255,255,255,.05) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+/* ── Ring for active stat counters ──────────────────────────── */
+.ring-active {
+  ring: 2px;
+  ring-color: var(--color-indigo-500);
+}
